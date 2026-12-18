@@ -3,8 +3,9 @@ import '@fontsource/outfit/latin-400.css';
 import '@fontsource/outfit/latin-700.css';
 import '../styles/global.css';
 import { site } from '../data/site.js';
+import { buildSchema } from '../lib/schema.ts';
 
-const { title = site.title, description = site.description, image = '/images/share.jpg', noindex = false } = Astro.props;
+const { title = site.title, description = site.description, image = '/images/share.jpg', noindex = false, schema = true } = Astro.props;
 const canonical = new URL(Astro.url.pathname, site.url).href;
 const ogImage = image ? new URL(image, site.url).href : '';
 ---
@@ -26,6 +27,7 @@ const ogImage = image ? new URL(image, site.url).href : '';
   <meta property="og:url" content={canonical} />
   {ogImage && <meta property="og:image" content={ogImage} />}
   <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+  {schema && <script type="application/ld+json" set:html={JSON.stringify(buildSchema())} />}
   <slot name="head" />
 </head>
 <body>
